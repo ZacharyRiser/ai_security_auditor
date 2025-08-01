@@ -1,0 +1,4 @@
+paramiko
+openai
+jinja2
+python-dotenv

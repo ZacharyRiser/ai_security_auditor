@@ -1,0 +1,972 @@
+{
+    "meta": {
+        "scanId": "",
+        "scanTime": "2025-07-28 10:18:16 CST",
+        "scannerVersion": "主机御医 v1.0",
+        "modelUsed": "deepseek-ai/DeepSeek-V3"
+    },
+    "executiveSummary": {
+        "overallStatus": "存在风险",
+        "summaryText": "本次扫描发现多个安全问题，包括：发现 3 个高危风险项、发现 9 个中危风险项。请审查详情并根据优先处理事项进行修复。",
+        "priorityActions": [
+            "立即处理所有高危风险项，特别是凭证泄露和关键服务配置。",
+            "审查并修复所有中危风险和不合规配置，加固系统。"
+        ]
+    },
+    "hostInfo": {
+        "主机名": "localhost.localdomain",
+        "IP 地址": "192.168.44.10",
+        "操作系统": "CentOS Linux 7 (Core)",
+        "内核版本": "3.10.0-1160.45.1.el7.x86_64",
+        "已用内存": 310,
+        "总内存": 7820,
+        "已用磁盘空间": 3747,
+        "总磁盘空间": 62858,
+        "CPU": "Intel(R) Xeon(R) CPU E5-2695 v2 @ 2.40GHz"
+    },
+    "score": 36,
+    "risks": {
+        "high": 3,
+        "medium": 9,
+        "low": 4
+    },
+    "scoreExplanation": "安全总分基于100分基准，根据发现的风险项类型和严重性进行扣分：\n- 凭证风险 '/etc/grub.d/01_users' (high): -12分\n- 凭证风险 '/etc/pki/tls/openssl.cnf' (high): -12分\n- 软件漏洞 'openssh-server' (high): -8分\n- 软件漏洞 'sqlite' (medium): -4分\n- 软件漏洞 'tcp_wrappers-libs' (low): -1分\n- 不合规配置 '最小密码长度' (medium): -3分\n- 不合规配置 'PermitRootLogin' (medium): -3分\n- 不合规配置 'PasswordAuthentication' (medium): -3分\n- 不合规配置 'None' (medium): -3分\n- 不合规配置 '远程日志同步' (medium): -3分\n- 开放端口 '22' (medium): -3分\n- 开放端口 '25' (low): -1分\n- 防火墙配置 'INPUT policy' (medium): -3分\n- 防火墙配置 'ICMP host prohibited' (medium): -3分\n- SSH免密登录 'root' (low): -1分\n- SSH免密登录 'root' (low): -1分\n\n最终得分 = 100 - 64 = 36",
+    "modules": {
+        "assets": {
+            "software": [
+                {
+                    "id": "1",
+                    "name": "openssh-server",
+                    "currentVersion": "7.4p1-21.el7",
+                    "risk": "high",
+                    "cvss": 7.8,
+                    "details": "OpenSSH 7.4p1存在多个已知漏洞，包括但不限于CVE-2018-15473（用户枚举漏洞）和CVE-2017-15906（远程代码执行漏洞）。",
+                    "advice": "建议立即升级到最新版本的OpenSSH，并应用所有安全补丁。"
+                },
+                {
+                    "id": "2",
+                    "name": "setup",
+                    "currentVersion": "2.8.71-11.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "3",
+                    "name": "authconfig",
+                    "currentVersion": "6.2.8-30.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "4",
+                    "name": "ncurses-base",
+                    "currentVersion": "5.9-14.20130511.el7_4",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "5",
+                    "name": "biosdevname",
+                    "currentVersion": "0.7.3-2.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "6",
+                    "name": "libstdc++",
+                    "currentVersion": "4.8.5-44.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "7",
+                    "name": "pcre",
+                    "currentVersion": "8.32-17.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "8",
+                    "name": "btrfs-progs",
+                    "currentVersion": "4.9.1-1.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "9",
+                    "name": "xz-libs",
+                    "currentVersion": "5.2.2-1.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "10",
+                    "name": "libsysfs",
+                    "currentVersion": "2.1.0-16.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "11",
+                    "name": "bzip2-libs",
+                    "currentVersion": "1.0.6-13.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "12",
+                    "name": "rootfiles",
+                    "currentVersion": "8.1-11.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "13",
+                    "name": "readline",
+                    "currentVersion": "6.2-11.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "14",
+                    "name": "libattr",
+                    "currentVersion": "2.4.46-13.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "15",
+                    "name": "audit-libs",
+                    "currentVersion": "2.8.5-4.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "16",
+                    "name": "perl-parent",
+                    "currentVersion": "0.225-244.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "17",
+                    "name": "findutils",
+                    "currentVersion": "4.5.11-6.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "18",
+                    "name": "perl-Pod-Escapes",
+                    "currentVersion": "1.04-299.el7_9",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "19",
+                    "name": "sqlite",
+                    "currentVersion": "3.7.17-8.el7_7.1",
+                    "risk": "medium",
+                    "cvss": 5.9,
+                    "details": "SQLite 3.7.17存在多个已知漏洞，包括但不限于CVE-2019-8457（内存损坏漏洞）。",
+                    "advice": "建议升级到最新版本的SQLite，并应用所有安全补丁。"
+                },
+                {
+                    "id": "20",
+                    "name": "perl-macros",
+                    "currentVersion": "5.16.3-299.el7_9",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "21",
+                    "name": "libaio",
+                    "currentVersion": "0.3.109-13.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "22",
+                    "name": "perl-Socket",
+                    "currentVersion": "2.010-5.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "23",
+                    "name": "libassuan",
+                    "currentVersion": "2.1.0-3.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "24",
+                    "name": "perl-PathTools",
+                    "currentVersion": "3.40-5.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "25",
+                    "name": "libgomp",
+                    "currentVersion": "4.8.5-44.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "26",
+                    "name": "perl-File-Path",
+                    "currentVersion": "2.09-2.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "27",
+                    "name": "jansson",
+                    "currentVersion": "2.10-1.el7",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "28",
+                    "name": "perl-libs",
+                    "currentVersion": "5.16.3-299.el7_9",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "29",
+                    "name": "tcp_wrappers-libs",
+                    "currentVersion": "7.6-77.el7",
+                    "risk": "low",
+                    "cvss": 3.7,
+                    "details": "TCP Wrappers 7.6存在一些已知漏洞，包括但不限于CVE-2017-3191（缓冲区溢出漏洞）。",
+                    "advice": "建议升级到最新版本的TCP Wrappers，并应用所有安全补丁。"
+                },
+                {
+                    "id": "30",
+                    "name": "centos-release",
+                    "currentVersion": "7-9.2009.1.el7.centos",
+                    "risk": "none",
+                    "cvss": 0.0,
+                    "details": "",
+                    "advice": ""
+                }
+            ],
+            "services": [
+                {
+                    "name": "systemd",
+                    "user": "root",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "crond",
+                    "user": "root",
+                    "status": "running",
+                    "critical": true
+                },
+                {
+                    "name": "firewalld",
+                    "user": "root",
+                    "status": "running",
+                    "critical": true
+                },
+                {
+                    "name": "sshd",
+                    "user": "root",
+                    "status": "running",
+                    "critical": true
+                },
+                {
+                    "name": "polkitd",
+                    "user": "polkitd",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "dbus-daemon",
+                    "user": "dbus",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "chronyd",
+                    "user": "chrony",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "vmtoolsd",
+                    "user": "root",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "VGAuthService",
+                    "user": "root",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "rsyslogd",
+                    "user": "root",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "master",
+                    "user": "root",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "qmgr",
+                    "user": "postfix",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "NetworkManager",
+                    "user": "root",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "agetty",
+                    "user": "root",
+                    "status": "running",
+                    "critical": false
+                },
+                {
+                    "name": "pickup",
+                    "user": "postfix",
+                    "status": "running",
+                    "critical": false
+                }
+            ]
+        },
+        "config": {
+            "compliance": {
+                "passed": 1,
+                "total": 4
+            },
+            "policies": [
+                {
+                    "id": "1",
+                    "item": "最小密码长度",
+                    "current": "minlen = 9",
+                    "recommended": "minlen >= 14",
+                    "compliant": false,
+                    "details": "当前配置的最小密码长度为9，不符合最小密码长度应大于等于14的安全要求。",
+                    "advice": "修改/etc/security/pwquality.conf文件，将minlen的值设置为14或更高。"
+                },
+                {
+                    "id": "2",
+                    "item": "PermitRootLogin",
+                    "current": "未配置",
+                    "recommended": "PermitRootLogin no",
+                    "compliant": false,
+                    "details": "未在/etc/ssh/sshd_config中配置PermitRootLogin，默认情况下可能允许root登录。",
+                    "advice": "在/etc/ssh/sshd_config中添加或修改PermitRootLogin为no，然后重启SSH服务。"
+                },
+                {
+                    "id": "3",
+                    "item": "PasswordAuthentication",
+                    "current": "PasswordAuthentication yes",
+                    "recommended": "PasswordAuthentication no",
+                    "compliant": false,
+                    "details": "当前配置允许密码认证，这增加了被暴力破解的风险。",
+                    "advice": "修改/etc/ssh/sshd_config，将PasswordAuthentication设置为no，并考虑使用密钥认证。"
+                },
+                {
+                    "id": "4",
+                    "item": "SELinux",
+                    "current": "enforcing",
+                    "recommended": "enforcing",
+                    "compliant": true,
+                    "details": "SELinux当前处于enforcing模式，符合安全要求。",
+                    "advice": "保持当前配置，确保SELinux始终处于enforcing模式。"
+                }
+            ],
+            "riskyFiles": []
+        },
+        "identity": {
+            "users": [
+                {
+                    "id": "root",
+                    "name": "root",
+                    "uid": 0,
+                    "gid": 0,
+                    "home": "/root",
+                    "shell": "/bin/bash",
+                    "lastLogin": "Tue Jul 22 15:04:25 +0800 2025",
+                    "type": "privileged"
+                },
+                {
+                    "id": "bin",
+                    "name": "bin",
+                    "uid": 1,
+                    "gid": 1,
+                    "home": "/bin",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "daemon",
+                    "name": "daemon",
+                    "uid": 2,
+                    "gid": 2,
+                    "home": "/sbin",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "adm",
+                    "name": "adm",
+                    "uid": 3,
+                    "gid": 4,
+                    "home": "/var/adm",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "lp",
+                    "name": "lp",
+                    "uid": 4,
+                    "gid": 7,
+                    "home": "/var/spool/lpd",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "sync",
+                    "name": "sync",
+                    "uid": 5,
+                    "gid": 0,
+                    "home": "/sbin",
+                    "shell": "/bin/sync",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "shutdown",
+                    "name": "shutdown",
+                    "uid": 6,
+                    "gid": 0,
+                    "home": "/sbin",
+                    "shell": "/sbin/shutdown",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "halt",
+                    "name": "halt",
+                    "uid": 7,
+                    "gid": 0,
+                    "home": "/sbin",
+                    "shell": "/sbin/halt",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "mail",
+                    "name": "mail",
+                    "uid": 8,
+                    "gid": 12,
+                    "home": "/var/spool/mail",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "operator",
+                    "name": "operator",
+                    "uid": 11,
+                    "gid": 0,
+                    "home": "/root",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "games",
+                    "name": "games",
+                    "uid": 12,
+                    "gid": 100,
+                    "home": "/usr/games",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "ftp",
+                    "name": "ftp",
+                    "uid": 14,
+                    "gid": 50,
+                    "home": "/var/ftp",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "nobody",
+                    "name": "nobody",
+                    "uid": 99,
+                    "gid": 99,
+                    "home": "/",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "systemd-network",
+                    "name": "systemd-network",
+                    "uid": 192,
+                    "gid": 192,
+                    "home": "/",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "dbus",
+                    "name": "dbus",
+                    "uid": 81,
+                    "gid": 81,
+                    "home": "/",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "polkitd",
+                    "name": "polkitd",
+                    "uid": 999,
+                    "gid": 998,
+                    "home": "/",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "sshd",
+                    "name": "sshd",
+                    "uid": 74,
+                    "gid": 74,
+                    "home": "/var/empty/sshd",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "postfix",
+                    "name": "postfix",
+                    "uid": 89,
+                    "gid": 89,
+                    "home": "/var/spool/postfix",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "chrony",
+                    "name": "chrony",
+                    "uid": 998,
+                    "gid": 996,
+                    "home": "/var/lib/chrony",
+                    "shell": "/sbin/nologin",
+                    "lastLogin": "",
+                    "type": "service"
+                },
+                {
+                    "id": "wuzhi",
+                    "name": "wuzhi",
+                    "uid": 1000,
+                    "gid": 1000,
+                    "home": "/home/wuzhi",
+                    "shell": "/bin/bash",
+                    "lastLogin": "Sat Nov  6 16:44:39 +0800 2021",
+                    "type": "normal"
+                }
+            ],
+            "sudoers": "Defaults   !visiblepw\nDefaults    always_set_home\nDefaults    match_group_by_gid\nDefaults    always_query_group_plugin\nDefaults    env_reset\nDefaults    env_keep =  \"COLORS DISPLAY HOSTNAME HISTSIZE KDEDIR LS_COLORS\"\nDefaults    env_keep += \"MAIL PS1 PS2 QTDIR USERNAME LANG LC_ADDRESS LC_CTYPE\"\nDefaults    env_keep += \"LC_COLLATE LC_IDENTIFICATION LC_MEASUREMENT LC_MESSAGES\"\nDefaults    env_keep += \"LC_MONETARY LC_NAME LC_NUMERIC LC_PAPER LC_TELEPHONE\"\nDefaults    env_keep += \"LC_TIME LC_ALL LANGUAGE LINGUAS _XKB_CHARSET XAUTHORITY\"\nDefaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin\nroot\tALL=(ALL) \tALL\n%wheel\tALL=(ALL)\tALL",
+            "authorizedKeys": [
+                {
+                    "id": "1",
+                    "user": "root",
+                    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDWDalhK2lPWjU+r5BUUryVz1G1kXG7/fy4b2EqBYohjGwu6mzJ31a6Q2y5TiN6EVI3H+eFoHWYfw9wqzcxTF42RZZqMdxh1frj3+KaE14rpWIgo8S6KFD96y6fJStAVoC06a88PBC1S2zmGWBBvz0K137B+03ZYYjuav0Hj+zxqR4d7ysjhvmiM6TOH5dWyanfCBUOj4+tzzpzteAPef+F8WFY6asFBHiNdbTqB+jwPSldb9IB8nceN5XcPZbPMP/69LwXiTF6ZPabzd3RN6OVVm+xEIaWvG8GGUV9n2dxIZWYpO5FfJukgh5x+0Y9hU+1NMuRz74pUMcZvgFZ8uTF Mac2048",
+                    "risk": "low",
+                    "details": "存在SSH免密登录配置",
+                    "advice": "请确认此密钥的来源和用途是否安全。如不再需要，请及时删除。"
+                },
+                {
+                    "id": "2",
+                    "user": "root",
+                    "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDWDalhK2lPWjU+r5BUUryVz1G1kXG7/fy4b2EqBYohjGwu6mzJ31a6Q2y5TiN6EVI3H+eFoHWYfw9wqzcxTF42RZZqMdxh1frj3+KaE14rpWIgo8S6KFD96y6fJStAVoC06a88PBC1S2zmGWBBvz0K137B+03ZYYjuav0Hj+zxqR4d7ysjhvmiM6TOH5dWyanfCBUOj4+tzzpzteAPef+F8WFY6asFBHiNdbTqB+jwPSldb9IB8nceN5XcPZbPMP/69LwXiTF6ZPabzd3RN6OVVm+xEIaWvG8GGUV9n2dxIZWYpO5FfJukgh5x+0Y9hU+1NMuRz74pUMcZvgFZ8uTF Mac2048",
+                    "risk": "low",
+                    "details": "存在SSH免密登录配置",
+                    "advice": "请确认此密钥的来源和用途是否安全。如不再需要，请及时删除。"
+                }
+            ]
+        },
+        "network": {
+            "openPorts": [
+                {
+                    "id": "1",
+                    "port": "22",
+                    "protocol": "tcp",
+                    "service": "sshd",
+                    "risk": "medium",
+                    "note": "对公网开放的SSH端口（22）是中风险，可能面临暴力破解攻击。",
+                    "advice": "建议限制SSH访问的IP范围，使用密钥认证替代密码认证，并考虑更改默认端口。"
+                },
+                {
+                    "id": "2",
+                    "port": "25",
+                    "protocol": "tcp",
+                    "service": "master",
+                    "risk": "low",
+                    "note": "仅对本地开放的邮件服务端口（25）是低风险。",
+                    "advice": "保持当前配置，确保不对外部网络开放。"
+                }
+            ],
+            "firewallRules": [
+                {
+                    "id": "1",
+                    "item": "INPUT policy",
+                    "current": "ACCEPT",
+                    "recommended": "DROP",
+                    "compliant": false,
+                    "details": "默认INPUT链策略为ACCEPT，允许所有入站流量。",
+                    "advice": "建议将默认策略改为DROP，仅允许必要的入站流量。"
+                },
+                {
+                    "id": "2",
+                    "item": "INVALID state packets",
+                    "current": "DROP",
+                    "recommended": "DROP",
+                    "compliant": true,
+                    "details": "已正确丢弃状态为INVALID的数据包。",
+                    "advice": "保持当前配置。"
+                },
+                {
+                    "id": "3",
+                    "item": "ICMP host prohibited",
+                    "current": "REJECT",
+                    "recommended": "DROP",
+                    "compliant": false,
+                    "details": "使用REJECT响应禁止的主机访问，可能暴露网络信息。",
+                    "advice": "建议使用DROP替代REJECT，以减少信息泄露。"
+                }
+            ],
+            "hostsFile": [
+                {
+                    "id": "1",
+                    "entry": "127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4",
+                    "details": "正常本地主机条目。"
+                },
+                {
+                    "id": "2",
+                    "entry": "::1         localhost localhost.localdomain localhost6 localhost6.localdomain6",
+                    "details": "正常IPv6本地主机条目。"
+                }
+            ]
+        },
+        "logging": {
+            "auditStatus": [
+                {
+                    "id": "1",
+                    "item": "审计服务 (auditd)",
+                    "status": true,
+                    "details": "auditd服务正在运行。",
+                    "advice": "无需操作，审计服务已正常运行。"
+                },
+                {
+                    "id": "2",
+                    "item": "日志文件权限",
+                    "status": true,
+                    "details": "/var/log/messages和/var/log/secure的权限设置为600，符合安全要求。",
+                    "advice": "无需操作，日志文件权限设置正确。"
+                },
+                {
+                    "id": "3",
+                    "item": "远程日志同步",
+                    "status": false,
+                    "details": "未找到配置远程日志同步的条目。",
+                    "advice": "建议在/etc/rsyslog.conf或/etc/rsyslog.d/目录下的配置文件中添加远程日志服务器配置，例如：'*.* @远程日志服务器IP'，并重启rsyslog服务以使配置生效。"
+                }
+            ]
+        },
+        "credentials": {
+            "findings": [
+                {
+                    "id": "1",
+                    "type": "plaintext_password",
+                    "risk": "high",
+                    "file": "/etc/grub.d/01_users",
+                    "snippet": "if [ -n \"\\${GRUB2_PASSWORD}\" ]; then\n    password_pbkdf2 root \\${GRUB2_PASSWORD}",
+                    "details": "文件中包含明文密码或密码哈希值，可能导致未授权访问。",
+                    "advice": "建议使用加密存储密码，避免在配置文件中直接使用明文密码。"
+                },
+                {
+                    "id": "2",
+                    "type": "plaintext_password",
+                    "risk": "high",
+                    "file": "/etc/pki/tls/openssl.cnf",
+                    "snippet": "# input_password = secret\n# output_password = secret",
+                    "details": "文件中包含明文密码示例，可能被恶意利用。",
+                    "advice": "建议删除或注释掉配置文件中的明文密码示例，使用环境变量或密钥管理系统存储敏感信息。"
+                }
+            ]
+        },
+        "forensics": {
+            "nodes": [
+                {
+                    "id": "self",
+                    "label": "本机",
+                    "type": "self"
+                },
+                {
+                    "id": "192.168.8.3",
+                    "label": "192.168.8.3",
+                    "type": "external"
+                },
+                {
+                    "id": "192.168.6.8",
+                    "label": "192.168.6.8",
+                    "type": "external"
+                },
+                {
+                    "id": "192.168.44.10",
+                    "label": "192.168.44.10",
+                    "type": "server"
+                }
+            ],
+            "links": [
+                {
+                    "source": "self",
+                    "target": "192.168.8.3"
+                },
+                {
+                    "source": "self",
+                    "target": "192.168.6.8"
+                },
+                {
+                    "source": "self",
+                    "target": "192.168.44.10"
+                }
+            ],
+            "loginHistory": [
+                {
+                    "id": "1",
+                    "user": "root",
+                    "ip": "192.168.8.3",
+                    "time": "Tue Jul 22 15:04 - 21:33",
+                    "status": "active",
+                    "noteworthy": true
+                },
+                {
+                    "id": "2",
+                    "user": "root",
+                    "ip": "192.168.8.3",
+                    "time": "Thu Jul 17 15:14 - 21:41",
+                    "status": "active",
+                    "noteworthy": true
+                },
+                {
+                    "id": "3",
+                    "user": "root",
+                    "ip": "192.168.8.3",
+                    "time": "Thu Jul 17 11:38 - 14:22",
+                    "status": "active",
+                    "noteworthy": true
+                },
+                {
+                    "id": "4",
+                    "user": "root",
+                    "ip": "192.168.8.3",
+                    "time": "Mon Jul 14 15:24 - 21:57",
+                    "status": "active",
+                    "noteworthy": true
+                },
+                {
+                    "id": "5",
+                    "user": "root",
+                    "ip": "192.168.8.3",
+                    "time": "Mon Jul 14 15:23 - 15:23",
+                    "status": "active",
+                    "noteworthy": true
+                },
+                {
+                    "id": "6",
+                    "user": "root",
+                    "ip": "",
+                    "time": "Mon Jul 14 15:22 - 15:23",
+                    "status": "active",
+                    "noteworthy": false
+                },
+                {
+                    "id": "7",
+                    "user": "root",
+                    "ip": "192.168.8.3",
+                    "time": "Mon Jul 14 14:50 - 15:06",
+                    "status": "active",
+                    "noteworthy": true
+                },
+                {
+                    "id": "8",
+                    "user": "root",
+                    "ip": "",
+                    "time": "Mon Jul 14 14:47 - 14:48",
+                    "status": "active",
+                    "noteworthy": false
+                },
+                {
+                    "id": "9",
+                    "user": "root",
+                    "ip": "192.168.8.3",
+                    "time": "Mon Jul 14 14:45 - 15:02",
+                    "status": "active",
+                    "noteworthy": true
+                },
+                {
+                    "id": "10",
+                    "user": "root",
+                    "ip": "192.168.8.3",
+                    "time": "Mon Jul 14 14:05 - 14:49",
+                    "status": "active",
+                    "noteworthy": true
+                },
+                {
+                    "id": "11",
+                    "user": "root",
+                    "ip": "192.168.6.8",
+                    "time": "Mon Jul 14 14:04 - 16:15",
+                    "status": "active",
+                    "noteworthy": true
+                }
+            ],
+            "suspiciousCommands": [],
+            "cronJobs": []
+        },
+        "integrity": {
+            "files": [
+                {
+                    "id": "1",
+                    "file": "procps-ng",
+                    "status": "ok",
+                    "details": ""
+                },
+                {
+                    "id": "2",
+                    "file": "coreutils",
+                    "status": "ok",
+                    "details": ""
+                },
+                {
+                    "id": "3",
+                    "file": "openssh-server",
+                    "status": "ok",
+                    "details": ""
+                }
+            ]
+        },
+        "kernel": {
+            "params": [
+                {
+                    "id": "1",
+                    "param": "net.ipv4.ip_forward",
+                    "current": "0",
+                    "recommended": "0",
+                    "compliant": true,
+                    "details": "",
+                    "advice": ""
+                },
+                {
+                    "id": "2",
+                    "param": "net.ipv4.conf.all.accept_redirects",
+                    "current": "1",
+                    "recommended": "0",
+                    "compliant": false,
+                    "details": "accept_redirects设置为1可能导致系统接受ICMP重定向消息，这可能被攻击者利用进行中间人攻击或网络流量重定向。",
+                    "advice": "执行命令：sysctl -w net.ipv4.conf.all.accept_redirects=0 && echo 'net.ipv4.conf.all.accept_redirects = 0' >> /etc/sysctl.conf"
+                },
+                {
+                    "id": "3",
+                    "param": "fs.suid_dumpable",
+                    "current": "0",
+                    "recommended": "0",
+                    "compliant": true,
+                    "details": "",
+                    "advice": ""
+                }
+            ]
+        },
+        "advanced": {
+            "suspiciousKernelModule": {},
+            "processMasquerading": {},
+            "unexpectedListeningProcess": {}
+        },
+        "containers": {
+            "riskyContainers": [],
+            "dangerousMounts": []
+        }
+    }
+}
